@@ -4,7 +4,7 @@ require_once __DIR__ . '/../conexion.php';
 try {
   // Conecta con la base de datos
   $conexion = getConexion();
-  
+
   // Inicializa variables
   $modo = "";
   $IDUsuario = 0;
@@ -17,6 +17,7 @@ try {
   $Telefono = 0;
   $BitActivo = 0;
   $resultadoConsulta = "";
+  $error = "";
 
   //=====================================================================================================================================================
   //Validamos operacion UPDATE O DELETE
@@ -27,7 +28,7 @@ try {
     switch ($modo) {
       // ============ Asigna variables para llenar formulario UPDATE ================
       case "actualizar":
-        $resultado = $conexion->query("SELECT * FROM usuario where IDUsuario = $ID");
+        $resultado = $conexion->query("SELECT IDUsuario, IDRol, Nombre, ApellidoPaterno, ApellidoMaterno, Email, Contrasenia, Telefono, BitActivo FROM usuario WHERE IDUsuario = $ID");
         foreach ($resultado as $res) {
           $IDUsuario = $res['IDUsuario'];
           $IDRol = $res['IDRol'];
@@ -35,28 +36,24 @@ try {
           $ApellidoPaterno = $res['ApellidoPaterno'];
           $ApellidoMaterno = $res['ApellidoMaterno'];
           $Email = $res['Email'];
-          $Contrasenia = $res['Contraseña'];
+          $Contrasenia = $res['Contrasenia'];
           $Telefono = $res['Telefono'];
           $BitActivo = $res['BitActivo'];
         }
         break;
       // ======================= Elimina en la base de datos =========================
       case "eliminar":
-        $sql = "DELETE FROM usuario WHERE IDUsuario = ?";
-
-        $stmt = $conexion->prepare($sql);
-        $resultado = $stmt->execute([$ID]);
-
-        // Valida el éxito del INSERT
-        if ($resultado) {
+        try {
+          $sql = "DELETE FROM usuario WHERE IDUsuario = ?";
+          $stmt = $conexion->prepare($sql);
+          $stmt->execute([$ID]);
           $resultadoConsulta = "delete exitoso";
-        } else {
-          $error = print_r($stmt->errorInfo());
+        } catch (PDOException $e) {
           $resultadoConsulta = "delete fallido";
+          $error = "Error: " . $e->getMessage();
         }
         break;
       default:
-        //code block
     }
   } else {
     $modo = "insertar";
@@ -66,30 +63,29 @@ try {
   // INSERT usuario
   //=====================================================================================================================================================
   if (isset($_POST['btnInsertarUsuario'])) {
-    $IDRol = $_POST['IDRol'];
-    $nombre = $_POST['nombre'];
-    $apellidoPaterno = $_POST['apellidoPaterno'];
-    $apellidoMaterno = $_POST['apellidoMaterno'];
-    $email = $_POST['email'];
-    $contrasenia = $_POST['contrasenia'];
-    $telefono = $_POST['telefono'];
+    try {
+      $IDRol = $_POST['IDRol'];
+      $nombre = $_POST['nombre'];
+      $apellidoPaterno = $_POST['apellidoPaterno'];
+      $apellidoMaterno = $_POST['apellidoMaterno'];
+      $email = $_POST['email'];
+      $contrasenia = $_POST['contrasenia'];
+      $telefono = $_POST['telefono'];
 
-    //---------------------------- Inserta en la base de datos ----------------------------
-    $sql = "INSERT INTO usuario (IDRol, Nombre, ApellidoPaterno, ApellidoMaterno, Email, Contraseña, Telefono, BitActivo)
+      //---------------------------- Inserta en la base de datos ----------------------------
+      $sql = "INSERT INTO usuario (IDRol, Nombre, ApellidoPaterno, ApellidoMaterno, Email, Contrasenia, Telefono, BitActivo)
                               VALUES (?, ?, ?, ?, ?, ?, ?, 1)";
 
-    $stmt = $conexion->prepare($sql);
-    $resultado = $stmt->execute([$IDRol, $nombre, $apellidoPaterno, $apellidoMaterno, $email, $contrasenia, $telefono]);
-    $ultimoID = $conexion->lastInsertId();
+      $stmt = $conexion->prepare($sql);
+      $resultado = $stmt->execute([$IDRol, $nombre, $apellidoPaterno, $apellidoMaterno, $email, $contrasenia, $telefono]);
+      $ultimoID = $conexion->lastInsertId();
 
-    //---------------------------- Valida el éxito del INSERT ----------------------------
-    if ($resultado) {
-      $resultado = $conexion->query("SELECT IDUsuario,IDRol,Nombre,ApellidoPaterno,ApellidoMaterno,Email,Contraseña,Telefono FROM usuario where IDUsuario = $ultimoID");
       $resultadoConsulta = "insert exitoso";
-    } else {
-      $error = print_r($stmt->errorInfo());
+    } catch (PDOException $e) {
       $resultadoConsulta = "insert fallido";
+      $error = "Error: " . $e->getMessage();
     }
+
     $modo = "insertar";
     $IDUsuario = 0;
     $IDRol = 0;
@@ -107,47 +103,47 @@ try {
   //=====================================================================================================================================================
 
   if (isset($_POST['btnActualizarUsuario'])) {
-    $IDRol = $_POST['IDRol'];
-    $nombre = $_POST['nombre'];
-    $apellidoPaterno = $_POST['apellidoPaterno'];
-    $apellidoMaterno = $_POST['apellidoMaterno'];
-    $email = $_POST['email'];
-    $contrasenia = $_POST['contrasenia'];
-    $telefono = $_POST['telefono'];
+    try {
+      $IDRol = $_POST['IDRol'];
+      $nombre = $_POST['nombre'];
+      $apellidoPaterno = $_POST['apellidoPaterno'];
+      $apellidoMaterno = $_POST['apellidoMaterno'];
+      $email = $_POST['email'];
+      $contrasenia = $_POST['contrasenia'];
+      $telefono = $_POST['telefono'];
 
-    //---------------------------- UPDATE en la base de datos ----------------------------
-    $sql = "UPDATE usuario 
-        SET IDRol = ?, 
-            Nombre = ?, 
-            ApellidoPaterno = ?, 
-            ApellidoMaterno = ?, 
-            Email = ?, 
-            Contraseña = ?, 
-            Telefono = ?
-        WHERE IDUsuario = ?";
+      //---------------------------- UPDATE en la base de datos ----------------------------
+      $sql = "UPDATE usuario 
+      SET IDRol = ?, 
+          Nombre = ?, 
+          ApellidoPaterno = ?, 
+          ApellidoMaterno = ?, 
+          Email = ?, 
+          Contrasenia = ?, 
+          Telefono = ?
+      WHERE IDUsuario = ?";
 
-    $stmt = $conexion->prepare($sql);
-    $resultado = $stmt->execute([
-      $IDRol,
-      $nombre,
-      $apellidoPaterno,
-      $apellidoMaterno,
-      $email,
-      $contrasenia,
-      $telefono,
-      $IDUsuario // Este debe venir del formulario o de la URL
-    ]);
+      $stmt = $conexion->prepare($sql);
+      $resultado = $stmt->execute([
+        $IDRol,
+        $nombre,
+        $apellidoPaterno,
+        $apellidoMaterno,
+        $email,
+        $contrasenia,
+        $telefono,
+        $IDUsuario // Este debe venir del formulario o de la URL
+      ]);
 
-    $ultimoID = $conexion->lastInsertId();
+      $ultimoID = $conexion->lastInsertId();
+      $resultado = $conexion->query("SELECT IDUsuario,IDRol,Nombre,ApellidoPaterno,ApellidoMaterno,Email,Contrasenia,Telefono FROM usuario where IDUsuario = $ultimoID");
 
-    //---------------------------- Valida el éxito del UPDATE ----------------------------
-    if ($resultado) {
-      $resultado = $conexion->query("SELECT IDUsuario,IDRol,Nombre,ApellidoPaterno,ApellidoMaterno,Email,Contraseña,Telefono FROM usuario where IDUsuario = $ultimoID");
       $resultadoConsulta = "update exitoso";
-    } else {
-      $error = print_r($stmt->errorInfo());
+    } catch (PDOException $e) {
       $resultadoConsulta = "update fallido";
+      $error = "Error: " . $e->getMessage();
     }
+
     $modo = "insertar";
     $IDUsuario = 0;
     $IDRol = 0;
