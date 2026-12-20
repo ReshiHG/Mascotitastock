@@ -74,7 +74,7 @@ try {
 
   
 } catch (PDOException $e) { //Mostrar error
-  echo "Error: " . $e->getMessage();
+  echo "Error en manejadorInventario.php: " . $e->getMessage();
 }
   
 

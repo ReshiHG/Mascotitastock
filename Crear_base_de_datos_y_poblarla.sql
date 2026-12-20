@@ -1,13 +1,13 @@
 -- ============================================================
--- Script de creación de base de datos: mascotas_y_mascotitas
+-- Script de creación de base de datos: mascotitastock
 -- Basado en el diagrama entidad-relación proporcionado
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS mascotas_y_mascotitas
+CREATE DATABASE IF NOT EXISTS mascotitastock
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_0900_ai_ci;
 
-USE mascotas_y_mascotitas;
+USE mascotitastock;
 
 -- ============================================================
 -- 1. TABLAS CATÁLOGO (sin dependencias)
@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS Medicamento (
   IDUnidadMedida            INT NOT NULL,
   Nombre                    VARCHAR(50) NOT NULL,
   Descripcion               VARCHAR(50),
+  Imagen					          VARCHAR(255),
   StockTotal                INT NOT NULL DEFAULT 0,
   StockDisponible           INT NOT NULL DEFAULT 0,
   StockApartado             INT NOT NULL DEFAULT 0,
@@ -246,14 +247,14 @@ INSERT INTO Proveedor (Nombre, ApellidoPaterno, ApellidoMaterno, Email, IDUsuari
 -- ------------------------------------------------------------
 -- 4.8 Medicamentos
 -- ------------------------------------------------------------
-INSERT INTO Medicamento (IDUnidadMedida, Nombre, Descripcion, StockTotal, StockDisponible, StockApartado, CantidadMaximaPorEnvase, CantidadActualPorEnvase, bitActivo) VALUES
-  (1, 'Amoxicilina',    'Antibiótico de amplio espectro',      120, 100, 20, 100, 80.0, TRUE),
-  (2, 'Meloxicam',      'Antiinflamatorio no esteroideo',       60,  50, 10,  50, 30.0, TRUE),
-  (3, 'Ivermectina',    'Antiparasitario de uso veterinario',   80,  70, 10, 100, 90.0, TRUE),
-  (6, 'Vacuna Rabia',   'Vacuna antirrábica canina/felina',     40,  35,  5,  40, 40.0, TRUE),
-  (7, 'Shampoo Med.',   'Shampoo dermatológico medicado',       25,  20,  5,  25, 15.0, TRUE),
-  (1, 'Metronidazol',   'Antibiótico para infecciones GI',      90,  80, 10,  90, 60.0, TRUE),
-  (5, 'Suero Oral',     'Solución de rehidratación',           150, 130, 20, 150, 100.0, TRUE);
+INSERT INTO Medicamento (IDUnidadMedida, Nombre, Descripcion, Imagen, StockTotal, StockDisponible, StockApartado, CantidadMaximaPorEnvase, CantidadActualPorEnvase, bitActivo) VALUES
+  (1, 'Amoxicilina',  'Antibiótico de amplio espectro',     'amoxicilina.png',      30, 29, 1, 20, 20, TRUE),
+  (2, 'Meloxicam',    'Antiinflamatorio no esteroideo',     'meloxicam.jpg',       20,  20, 0,  10, 5, TRUE),
+  (3, 'Ivermectina',  'Antiparasitario de uso veterinario', 'ivermectina.png',   30,  30, 0, 4, 1, TRUE),
+  (6, 'Vacuna Rabia', 'Vacuna antirrábica canina/felina',   'VacunaRabia.jpg',     5,  5,  0,  50, 25, TRUE),
+  (7, 'Shampoo Med.', 'Shampoo dermatológico medicado',     'ShampooDermatitis.jpg',       10,  9,  1,  250, 125, TRUE),
+  (1, 'Metronidazol', 'Antibiótico para infecciones GI',    'Metronidazol.png',      10,  10, 0,  30, 4, TRUE),
+  (5, 'Suero Oral',   'Solución de rehidratación',          'Suero.jpg',           13, 10, 3, 450, 450, TRUE);
 
 -- ------------------------------------------------------------
 -- 4.9 Relación Medicamento - Concentración

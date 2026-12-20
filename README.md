@@ -69,9 +69,9 @@ Verifica que ambos servicios estén en verde.
 
 3. Ejecuta el script por bloques para evitar conflictos con el analizador de DBeaver:
 
-      - Selecciona y ejecuta `CREATE DATABASE mascotas_y_mascotitas;`
+      - Selecciona y ejecuta `CREATE DATABASE mascotitastock;`
 
-      - Luego `USE mascotas_y_mascotitas;`
+      - Luego `USE mascotitastock;`
 
       - Finalmente, todo el bloque de `CREATE TABLE` e `INSERT.`
 
