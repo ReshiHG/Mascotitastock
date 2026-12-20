@@ -58,36 +58,32 @@ Haz clic en Start All (o Iniciar todo) para levantar Apache/Nginx y MySQL.
 
 Verifica que ambos servicios estén en verde.
 
+
 #### 4. Crear la base de datos
 
 ##### Opción A: Desde DBeaver (recomendado)
 
-    Abre DBeaver y conéctate a tu servidor MySQL local (localhost:3306, usuario root, sin contraseña por defecto en Laragon).
+1. Abre DBeaver y conéctate a tu servidor MySQL local (localhost:3306, usuario root, sin contraseña por defecto en Laragon).
 
-    Abre una nueva pestaña SQL y copia el contenido del archivo Crear_base_de_datos_y_poblarla.sql que se encuentra en la raíz del proyecto.
+2. Abre una nueva pestaña SQL y pega el contenido del archivo `Crear_base_de_datos_y_poblarla.sql` que se encuentra en la raíz del proyecto.
 
-    Ejecuta el script por bloques para evitar conflictos con el analizador de DBeaver:
+3. Ejecuta el script por bloques para evitar conflictos con el analizador de DBeaver:
 
-        Selecciona y ejecuta CREATE DATABASE ...;
+      - Selecciona y ejecuta `CREATE DATABASE mascotas_y_mascotitas;`
 
-        Luego USE mascotas_y_mascotitas;
+      - Luego `USE mascotas_y_mascotitas;`
 
-        Finalmente, todo el bloque de CREATE TABLE e INSERT.
+      - Finalmente, todo el bloque de `CREATE TABLE` e `INSERT.`
 
-        Tip: Si el analizador sigue dando errores, cambia la opción "Blank line is statement delimiter" de Always a Smart en Window → Preferences → Editors → SQL Editor → SQL Processing.
+Tip: Si el analizador sigue dando errores, cambia la opción "Blank line is statement delimiter" de Always a Smart en Window → Preferences → Editors → SQL Editor → SQL Processing.
 
 ##### Opción B: Desde phpMyAdmin
 
-    Accede a http://localhost/phpmyadmin.
+1. Accede a http://localhost/phpmyadmin.
 
-    Ve a la pestaña SQL.
+2. Ve a la pestaña SQL.
 
-    Pega el contenido del script y ejecútalo.
-
-Opción C: Desde la terminal de Laragon
-bash
-
-mysql -u root < C:\laragon\www\Mascotitastock\Crear_base_de_datos_y_poblarla.sql
+3. Pega el contenido del script `Crear_base_de_datos_y_poblarla.sql` y ejecútalo.
 
 #### 5. Configurar la conexión a la base de datos
 
@@ -99,7 +95,7 @@ Crea tu archivo **.env** guiandote con el **.env.example**
     DB_USER=root  
     DB_PASSWORD=  
 
-Si tu instalación de Laragon tiene contraseña para root, ajústala aquí.
+Si tu instalación de Laragon tiene contraseña para root, escribela aquí.
 
 #### 6. Acceder a la aplicación
 
@@ -107,7 +103,7 @@ Abre tu navegador y visita:
 
 http://mascotitastock.test
 
-Si el dominio .test no funciona, verifica que Laragon tenga habilitada la opción "Auto virtual hosts" en Preferences → General. También puedes acceder vía http://localhost/Mascotitastock.
+Si el dominio .test no funciona, verifica que Laragon tenga habilitada la opción "Auto virtual hosts" en Preferences → General.
 
 #### 7. Credenciales de prueba
 
@@ -115,11 +111,19 @@ El script de población incluye usuarios de prueba:
 
   | Rol | Correo | Contraseña |
   |-|-|-|
+  |Desarrollador|dev@mascotasymascotitas.com|123|
   |Jefe de Clínica|jefa.clinica@mascotasymascotitas.com|123|  
   |Veterinario|veterinario1@mascotasymascotitas.com|123|  
   |Gerente de Inventario|gerente.inv@mascotasymascotitas.com|123  
-  |Proveedor|proveedor1@distribuidora.com|123|
-  |Desarrollador|dev@mascotasymascotitas.com|123|
+
+Cada rol tiene accesos diferenciados
+
+  | Rol | Usuarios | Inventario | Gestión Medicamento | Gestión Categorías | Proveedores | Pedidos |
+  |-|-|-|-|-|-|-|
+  | Desarrollador | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+  | Jefe de clínica | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+  | Veterinario | ❌ | ✅ | ✅ | ✅| ❌ | ❌ |
+  | Gerente de inventario | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -127,7 +131,7 @@ El script de población incluye usuarios de prueba:
 
 #### 1. 🔐 Inicio de Sesión
 
-Objetivo: Autenticar al usuario antes de permitir el acceso al sistema.
+**Objetivo:** Autenticar al usuario antes de permitir el acceso al sistema.
 
 - El usuario ingresa su correo electrónico y contraseña.
 
@@ -139,7 +143,7 @@ Aquí utilicé el hash para proteger las contraseñas, además de consultas estr
 
 #### 2. 🏠 Página de Inicio
 
-Objetivo: Servir como panel de navegación principal hacia todas las secciones del sistema.
+**Objetivo:** Servir como panel de navegación principal hacia todas las secciones del sistema.
 
 - Presenta botones grandes para cada módulo: Usuarios, Inventario, Gestión de Medicamentos, Gestión de Categorías, Proveedores, Pedidos y Salir.
 
@@ -149,116 +153,94 @@ Objetivo: Servir como panel de navegación principal hacia todas las secciones d
 
 #### 3. 👥 Usuarios
 
-Objetivo: Administrar las cuentas de los usuarios del sistema con sus respectivos roles.
+**Objetivo:** Administrar las cuentas de los usuarios del sistema con sus respectivos roles.
 
-- Formulario "Agregar usuario": Permite dar de alta un nuevo usuario seleccionando su rol (Jefe de Clínica, Veterinario, Gerente, Proveedor, Desarrollador) y capturando sus datos generales (nombre, apellidos, email, teléfono, contraseña).
+- Formulario **Agregar usuario**: Permite dar de alta un nuevo usuario seleccionando su rol (Jefe de Clínica, Veterinario, Gerente, Proveedor, Desarrollador) y capturando sus datos generales (nombre, apellidos, email, teléfono, contraseña).
 
-- Sección "Administrar usuarios": Muestra todos los usuarios registrados en tarjetas con sus datos relevantes.
+- Sección **Administrar usuarios**: Muestra todos los usuarios registrados en tarjetas con sus datos relevantes.
 
-- Cada tarjeta incluye botones Editar (carga los datos en el formulario superior) y Eliminar (pide confirmación antes de borrar).
+- Cada tarjeta incluye botones **Editar** (carga los datos en el formulario superior) y **Eliminar** (pide confirmación antes de borrar).
 
 #### 4. 📦 Inventario
 
-Objetivo: Visualizar y actualizar el stock de medicamentos después de cada consulta veterinaria.
+**Objetivo:** Visualizar y actualizar el stock de medicamentos después de cada consulta veterinaria.
 
-- Muestra tarjetas por medicamento con:
-  - Apartados: unidades reservadas para clientes.
+Muestra tarjetas por medicamento con:
+  - **Apartados:** unidades reservadas para clientes.
 
-  - Stock disponible: unidades libres.
+  - **Stock disponible:** unidades libres.
 
-  - Tabletas: cantidad actual por envase abierto.
+  - **Presentación:** Presentación (tabletas, suspension, etcétera), con la cantidad actual por envase abierto.
 
-  - Categorías: a las que pertenece el medicamento.
+  - **Categorías:** Listado de categorías a las que pertenece el medicamento.
 
-- El botón Editar permite ajustar los valores de apartado, stock disponible y cantidad restante del envase abierto.
+El botón Editar permite ajustar los valores de apartado, stock disponible y cantidad restante del envase abierto.
 
 #### 5. 💊 Medicamentos
 
-Objetivo: Gestionar el catálogo completo de medicamentos (alta, modificación y eliminación).
+**Objetivo:** Gestionar el catálogo completo de medicamentos (alta, modificación y eliminación).
 
-- Formulario "Agregar medicamento": Solicita nombre, imagen de referencia, descripción, stock total, stock apartado, cantidad máxima por envase, cantidad actual por envase, unidad de medida y categoría.
+- Formulario **Agregar medicamento**: Solicita nombre, imagen de referencia, descripción, stock total, stock apartado, cantidad máxima por envase, cantidad actual por envase, unidad de medida y categoría.
 
-- Sección "Administrar medicamentos": Incluye un buscador por nombre y muestra cada medicamento en una tarjeta con toda su información.
+- Sección **Administrar medicamentos**: Incluye un buscador por nombre y muestra cada medicamento en una tarjeta con toda su información.
 
-- Botones Editar y Eliminar por medicamento, con confirmación antes de borrar.
+- Botones **Editar** y **Eliminar** por medicamento, con confirmación antes de borrar.
 
 #### 6. 🏷️ Categorías
 
 Objetivo: Mantener el catálogo de categorías para clasificar los medicamentos.
 
-- Formulario "Agregar categoría": Nombre de la nueva categoría.
+- Formulario **Agregar categoría**: Permite agregar una nueva categoría.
 
-- Sección "Administrar categorías": Lista todas las categorías con botones Editar y Eliminar.
-
-- Al editar, el nombre se carga en el formulario superior para su modificación.
+- Sección **Administrar categorías**: Lista todas las categorías, permitiendo editarlas o eliminarlas.
 
 #### 7. 🏢 Proveedores
 
-Objetivo: Administrar los proveedores de medicamentos con los que trabaja la clínica.
+**Objetivo:** Administrar los proveedores de medicamentos con los que trabaja la clínica.
 
-- Formulario "Agregar proveedor": Datos generales (nombre, apellidos, email, teléfono).
+- Formulario **Agregar proveedor**: Datos generales (nombre, apellidos, email, teléfono).
 
-- Sección "Administrar proveedores": Tarjetas por proveedor con botones Editar y Eliminar.
+- Sección **Administrar proveedores**: Permite gestionar los proveedores ya creados.
 
 - Los proveedores se asocian posteriormente a los pedidos.
 
 #### 8. 📋 Pedidos
 
-Objetivo: Llevar el control del ciclo de vida completo de los pedidos a proveedores.
+**Objetivo:** Llevar el control del ciclo de vida completo de los pedidos a proveedores.
 
-- Formulario "Agregar pedido": Solicita descripción (medicamentos y cantidades), proveedor y fecha de entrega estimada (por defecto, el día siguiente).
+- Formulario **Agregar pedido**: Solicita descripción (medicamentos y cantidades), proveedor y fecha de entrega estimada (por defecto, el día siguiente).
 
-- Al crear un pedido, su estado inicial es Solicitado.
-
-- Sección "Administrar pedidos": Muestra cada pedido con:
-
--     Identificador, estado, proveedor, descripción.
-
--     Fecha de solicitud, fecha de entrega estimada y fecha de entrega real.
+- Sección **Administrar pedidos**: Permite modificar los pedidos y sus estados.
 
 - Al recibir un pedido, se debe Editar, cambiar el estado a Recibido y registrar la fecha de entrega real.
 
-- Los estados disponibles son: Pendiente de aprobación, Aprobado, Solicitado, En tránsito, Recibido, Cancelado.
+- **Estados disponibles**: Pendiente de aprobación, Aprobado, Solicitado, En tránsito, Recibido, Cancelado.
 
-- Botón Eliminar con confirmación.
+- Al crear un pedido, su estado inicial es Solicitado.
+
 
 ---
 
 ### 🗄️ Estructura de la Base de Datos
 
-**El sistema se compone de las siguientes tablas:**  
-
-* Tabla Descripción  
-* RolUsuario Catálogo de roles del sistema.  
-* Usuario Cuentas de acceso con rol asignado.  
-* Proveedor Proveedores de medicamentos.  
-* Pedido Pedidos realizados a proveedores.  
-* EstadoPedido Catálogo de estados del pedido.  
-* Medicamento Catálogo de medicamentos con control de stock.  
-* Concentracion Concentraciones disponibles (mg, ml, g).  
-* UnidadMedida Unidades de medida (tableta, cápsula, frasco, etc.).  
-* Categoria Categorías de medicamentos.  
-* MedicamentoConcentracion Relación N:M entre medicamentos y concentraciones.  
-* MedicamentoCategoria Relación N:M entre medicamentos y categorías.  
-
 ![Diagrama Entidad-Relación en formato "Pata de Gallo"](/Diagrama_Entidad_Relación.png)
 
 
-🛠️ Tecnologías Utilizadas
+### 🛠️ Tecnologías Utilizadas
 
-    PHP (backend y lógica de negocio).
+- PHP (backend y lógica de negocio).
 
-    MySQL 8 (base de datos relacional).
+- MySQL 8 (base de datos relacional).
 
-    Bootstrap 5 (diseño responsivo).
+- Bootstrap 5 (diseño responsivo).
 
-    HTML5 / CSS3 / JavaScript (interfaz de usuario).
+- HTML5 / CSS3 / JavaScript (interfaz de usuario).
 
-    Laragon (entorno de desarrollo local).
+- Laragon (entorno de desarrollo local).
 
-    Git (control de versiones).
+- Git (control de versiones).
 
-📝 Notas Adicionales
+### 📝 Notas Adicionales
 
 Las contraseñas de los usuarios de prueba son 123, aunqué están hasheadas para respetar las buenas prácticas.
 
@@ -266,6 +248,6 @@ El script de base de datos debe ejecutarse en bloques si se usa DBeaver, para ev
 
 El repositorio oficial del proyecto es: https://github.com/ReshiHG/Mascotitastock
 
-📄 Licencia
+### 📄 Licencia
 
-Proyecto desarrollado para la gestión interna para la clínica veterinaria Mascotas y Mascotitas. Todos los derechos reservados.
+Proyecto desarrollado para la gestión interna para la clínica veterinaria **Mascotas y Mascotitas**. Todos los derechos reservados.
