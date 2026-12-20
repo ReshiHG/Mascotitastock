@@ -20,7 +20,7 @@ $opciones = [
 
 <header>
   <?php
-  require("../encabezados/encabezado_desarrollador.php");
+  require("../encabezados/encabezado_por_roles.php");
   ?>
 </header>
 

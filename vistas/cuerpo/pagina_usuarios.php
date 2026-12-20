@@ -11,7 +11,7 @@ require("../encabezados/head.php");
 
 <header>
   <?php
-  require("../encabezados/encabezado_desarrollador.php");
+  require("../encabezados/encabezado_por_roles.php");
   ?>
 </header>
 
@@ -70,7 +70,7 @@ require("../encabezados/head.php");
                   break;
 
                 case 'delete exitoso':
-                  echo "<div class='alert alert-danger' role='alert'>¡Usuario eliminado exitosamente!</div>";
+                  echo "<div class='alert alert-success' role='alert'>¡Usuario eliminado exitosamente!</div>";
                   break;
 
                 case 'delete fallido':

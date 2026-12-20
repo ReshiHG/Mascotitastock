@@ -11,7 +11,7 @@ require("../encabezados/head.php");
 
 <header>
   <?php
-  require("../encabezados/encabezado_desarrollador.php");
+  require("../encabezados/encabezado_por_roles.php");
   ?>
   <script src="../../js/app.js"></script>
 </header>
