@@ -21,8 +21,8 @@ try {
                               CAT.Nombre AS nomCategoria
                             FROM
                               medicamento as M
-                              INNER JOIN unidad_medida AS UM ON M.IDUnidadMedida = UM.IDUnidadMedida
-                              INNER JOIN medicamento_categoria MCAT ON MCAT.IDMedicamento = M.IDMedicamento
+                              INNER JOIN unidadMedida AS UM ON M.IDUnidadMedida = UM.IDUnidadMedida
+                              INNER JOIN medicamentoCategoria MCAT ON MCAT.IDMedicamento = M.IDMedicamento
                               INNER JOIN categoria CAT ON CAT.IDCategoria = MCAT.IDCategoria
                             WHERE
                               M.BitActivo=1
@@ -112,5 +112,5 @@ try {
     ";
   }
 } catch (PDOException $e) { //Mostrar error
-  echo "Error: " . $e->getMessage();
+  echo "<div class='alert alert-danger' role='alert'>Error en consultarMedicamento.php<br>" . $e->getMessage() . "</div>";
 }

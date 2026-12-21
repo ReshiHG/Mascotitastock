@@ -1,5 +1,7 @@
 <?php
 
+use PhpParser\Node\Stmt\TryCatch;
+
 require_once __DIR__ . '/../conexion.php';
 
 try {
@@ -24,7 +26,7 @@ try {
   ];
 
   //Obtenemos las unidades de medida para el formulario
-  $stmt = $conexion->query("SELECT IDUnidadMedida, Nombre FROM unidad_medida WHERE BitActivo = 1 ORDER BY Nombre");
+  $stmt = $conexion->query("SELECT IDUnidadMedida, Nombre FROM unidadMedida WHERE BitActivo = 1 ORDER BY Nombre");
 
   while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
     $arrayUnidadMedida[] = [
@@ -70,8 +72,8 @@ try {
                               CAT.Nombre AS nomCategoria
                             FROM
                               medicamento as M
-                              INNER JOIN unidad_medida AS UM ON M.IDUnidadMedida = UM.IDUnidadMedida
-                              INNER JOIN medicamento_categoria MCAT ON MCAT.IDMedicamento = M.IDMedicamento
+                              INNER JOIN unidadMedida AS UM ON M.IDUnidadMedida = UM.IDUnidadMedida
+                              INNER JOIN medicamentoCategoria MCAT ON MCAT.IDMedicamento = M.IDMedicamento
                               INNER JOIN categoria CAT ON CAT.IDCategoria = MCAT.IDCategoria
                             WHERE
                               M.IDMedicamento = $IDMedicamento AND
@@ -95,22 +97,22 @@ try {
         break;
       // ======================= Elimina en la base de datos =========================
       case "eliminar":
-        $sql = "DELETE FROM medicamento_categoria WHERE IDMedicamento = ?";
-
-        $stmt = $conexion->prepare($sql);
-        $resultadoMedCat = $stmt->execute([$IDMedicamento]);
-        
-        $sql = "DELETE FROM medicamento WHERE IDMedicamento = ?";
-
-        $stmt = $conexion->prepare($sql);
-        $resultadoMed = $stmt->execute([$IDMedicamento]);
-
-        // Valida el éxito del INSERT
-        if ($resultadoMedCat AND $resultadoMed) {
-          $resultadoConsulta = "delete exitoso";
-        } else {
-          $error = print_r($stmt->errorInfo());
+        try {
+          $sql = "DELETE FROM medicamentoCategoria WHERE IDMedicamento = ?";
+  
+          $stmt = $conexion->prepare($sql);
+          $resultadoMedCat = $stmt->execute([$IDMedicamento]);
+          
+          $sql = "DELETE FROM medicamento WHERE IDMedicamento = ?";
+  
+          $stmt = $conexion->prepare($sql);
+          $resultadoMed = $stmt->execute([$IDMedicamento]);
+  
+          // Valida el éxito del INSERT
+          if ($resultadoMedCat AND $resultadoMed) $resultadoConsulta = "delete exitoso";
+        } catch (PDOException $e) {
           $resultadoConsulta = "delete fallido";
+          $error = "Error: " . $e->getMessage();
         }
         break;
       default:
@@ -175,7 +177,7 @@ try {
 
     // echo "$ultimoIDMedicamento";
 
-    $sql = "INSERT INTO medicamento_categoria (IDMedicamento, IDCategoria, bitActivo)
+    $sql = "INSERT INTO medicamentoCategoria (IDMedicamento, IDCategoria, bitActivo)
                               VALUES (?, ?, 1)";
 
     $stmt = $conexion->prepare($sql);
@@ -186,7 +188,7 @@ try {
 
 
     $validaInsertMedicamento = $conexion->query("SELECT * FROM medicamento where IDMedicamento = $ultimoIDMedicamento AND bitActivo = 1");
-    $validaInsertMedicamentoCategoria = $conexion->query("SELECT * FROM medicamento_categoria where IDMedicamentoCategoria = $ultimoIDMedicamentoCategoria AND bitActivo = 1");
+    $validaInsertMedicamentoCategoria = $conexion->query("SELECT * FROM medicamentoCategoria where IDMedicamentoCategoria = $ultimoIDMedicamentoCategoria AND bitActivo = 1");
 
     // //---------------------------- Valida el éxito del INSERT ----------------------------
     if ($validaInsertMedicamento and $validaInsertMedicamentoCategoria and move_uploaded_file($imagen, $ruta . $imagenNombre)) {
@@ -277,7 +279,7 @@ try {
     $validaUpdateMedicamento = $conexion->query("SELECT * FROM medicamento WHERE IDMedicamento = $IDMedicamento");
     $existeMedicamento = $validaUpdateMedicamento && $validaUpdateMedicamento->rowCount() > 0;
 
-    $sql = "UPDATE medicamento_categoria 
+    $sql = "UPDATE medicamentoCategoria 
         SET IDCategoria = ?
         WHERE IDMedicamentoCategoria = ?";
 
@@ -288,7 +290,7 @@ try {
     ]);
 
     $ultimoID = $conexion->lastInsertId();
-    $validaUpdateMedicamentoCategoria = $conexion->query("SELECT * FROM medicamento_categoria WHERE IDMedicamentoCategoria = $idMedicamentoCategoria");
+    $validaUpdateMedicamentoCategoria = $conexion->query("SELECT * FROM medicamentoCategoria WHERE IDMedicamentoCategoria = $idMedicamentoCategoria");
     $existeCategoria = $validaUpdateMedicamentoCategoria && $validaUpdateMedicamentoCategoria->rowCount() > 0;
 
     //---------------------------- Valida el éxito del UPDATE ----------------------------
@@ -314,5 +316,5 @@ try {
     $idCategoria = NULL;
   }
 } catch (PDOException $e) { //Mostrar error
-  echo "Error: " . $e->getMessage();
+  echo "<div class='alert alert-danger' role='alert'>Error en manejadorMedicamento.php <br><br>" . $e->getMessage() . "</div>";
 }

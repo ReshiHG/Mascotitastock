@@ -71,7 +71,7 @@ require("../encabezados/head.php");
                   break;
 
                 case 'delete exitoso':
-                  echo "<div class='alert alert-danger' role='alert'>¡Medicamento eliminado exitosamente!</div>";
+                  echo "<div class='alert alert-success' role='alert'>¡Medicamento eliminado exitosamente!</div>";
                   break;
 
                 case 'delete fallido':

@@ -249,12 +249,12 @@ INSERT INTO Proveedor (Nombre, ApellidoPaterno, ApellidoMaterno, Email, IDUsuari
 -- ------------------------------------------------------------
 INSERT INTO Medicamento (IDUnidadMedida, Nombre, Descripcion, Imagen, StockTotal, StockDisponible, StockApartado, CantidadMaximaPorEnvase, CantidadActualPorEnvase, bitActivo) VALUES
   (1, 'Amoxicilina',  'Antibiótico de amplio espectro',     'amoxicilina.png',      30, 29, 1, 20, 20, TRUE),
-  (2, 'Meloxicam',    'Antiinflamatorio no esteroideo',     'meloxicam.jpg',       20,  20, 0,  10, 5, TRUE),
-  (3, 'Ivermectina',  'Antiparasitario de uso veterinario', 'ivermectina.png',   30,  30, 0, 4, 1, TRUE),
+  (1, 'Meloxicam',    'Antiinflamatorio no esteroideo',     'meloxicam.jpg',       20,  20, 0,  10, 5, TRUE),
+  (1, 'Ivermectina',  'Antiparasitario de uso veterinario', 'ivermectina.png',   30,  30, 0, 4, 1, TRUE),
   (6, 'Vacuna Rabia', 'Vacuna antirrábica canina/felina',   'VacunaRabia.jpg',     5,  5,  0,  50, 25, TRUE),
-  (7, 'Shampoo Med.', 'Shampoo dermatológico medicado',     'ShampooDermatitis.jpg',       10,  9,  1,  250, 125, TRUE),
+  (3, 'Shampoo Med.', 'Shampoo dermatológico medicado',     'ShampooDermatitis.jpg',       10,  9,  1,  250, 125, TRUE),
   (1, 'Metronidazol', 'Antibiótico para infecciones GI',    'Metronidazol.png',      10,  10, 0,  30, 4, TRUE),
-  (5, 'Suero Oral',   'Solución de rehidratación',          'Suero.jpg',           13, 10, 3, 450, 450, TRUE);
+  (3, 'Suero Oral',   'Solución de rehidratación',          'Suero.jpg',           13, 10, 3, 450, 450, TRUE);
 
 -- ------------------------------------------------------------
 -- 4.9 Relación Medicamento - Concentración
